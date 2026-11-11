@@ -11,7 +11,9 @@ DOWNLOAD_LOG_PATH = Path("download.log")
 def download_to_directory(url: str, output_dir: Path) -> Popen:
     # Downloads async (in parallel)
     output_dir.mkdir(parents=True, exist_ok=True)
-    return Popen(["wget", url, "-P", str(output_dir), "-a", DOWNLOAD_LOG_PATH, "--no-check-certificate"])
+    return Popen(
+        ["wget", url, "-P", str(output_dir), "-a", DOWNLOAD_LOG_PATH, "--no-check-certificate"]
+    )
 
 
 ####################################################
@@ -95,13 +97,13 @@ def download_california_apr_data() -> None:
     )
     process.wait()
     # gzip the file so that it's under GitHub's 100MB limit
-    run(
-        ["gzip", "-f", str(Path(DATA_ROOT, "apr", "tablea2.csv"))], check=True
-    )
+    run(["gzip", "-f", str(Path(DATA_ROOT, "apr", "tablea2.csv"))], check=True)
+
 
 ####################################################
 # NYC DCP Housing Database downloading functions
 ####################################################
+
 
 def download_nyc_housingdb_data() -> None:
     process = download_to_directory(
@@ -109,6 +111,7 @@ def download_nyc_housingdb_data() -> None:
         Path(DATA_ROOT, "nyc-housingdb"),
     )
     process.wait()
+
 
 ####################################################
 # Census crosswalks
