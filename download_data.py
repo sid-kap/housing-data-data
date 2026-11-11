@@ -1,4 +1,4 @@
-#! /usr/bin/env python3.10
+#! /usr/bin/env python3.15
 import shutil
 from pathlib import Path
 from subprocess import Popen, run
@@ -27,7 +27,7 @@ REGIONS = [
 ]
 BPS_PREFIX = "https://www2.census.gov/econ/bps/"
 
-LATEST_MONTH = (2026, 8)
+LATEST_MONTH = (2026, 9)
 
 # Whether to download the monthly files from December of the latest full year of data available.
 # This is needed in Jan-May of each year, because the full year's estimates (imputing the
